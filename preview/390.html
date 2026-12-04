@@ -30,6 +30,9 @@
     frame.addEventListener("load", function () {
       try {
         var doc = frame.contentDocument;
+        var st = doc.createElement("style");
+        st.textContent = "html{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}";
+        doc.head.appendChild(st);
         var btn = doc.querySelector('[data-target="' + tab + '"]');
         if (btn) btn.click();
         frame.contentWindow.scrollTo(0, scroll);
