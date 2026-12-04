@@ -167,6 +167,22 @@
     var sem = 0, year = 0, label = "Ⅰ유형", note = "";
     var isFull = false;
 
+    if (income <= 0) {
+      sState = { grade: "—", sem: 0, year: 0, label: "", income: 0, hh: hh, tuition: tuition, basic: basic, isFull: false };
+      sEls.grade.textContent = "—";
+      sEls.grade.style.fontSize = "26px";
+      sEls.sem.innerHTML = "—";
+      sEls.year.textContent = "월 소득인정액을 입력해 주세요";
+      sEls.median.textContent = won(median);
+      sEls.cut.textContent = "—";
+      sEls.incomeOut.textContent = "0원";
+      sEls.rate.textContent = "—";
+      sEls.tuitionRow.setAttribute("hidden", "");
+      sEls.note.textContent = "소득인정액을 모르면 한국장학재단 ‘소득인정액 모의계산’에서 먼저 확인해 보세요.";
+      sEls.note.classList.remove("is-warn");
+      return;
+    }
+
     // 다자녀 vs Ⅰ유형: 유리한 쪽 (중복 수혜 불가)
     var multi = null;
     if (children === "first") multi = MULTI_FIRST[grade];
