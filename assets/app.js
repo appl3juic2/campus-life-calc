@@ -246,7 +246,7 @@
     } else {
       var baseSem = label === "Ⅰ유형" ? TYPE1[grade][0] : (children === "third" ? MULTI_THIRD[grade][0] : MULTI_FIRST[grade][0]);
       var baseYear = label === "Ⅰ유형" ? TYPE1[grade][1] : (children === "third" ? MULTI_THIRD[grade][1] : MULTI_FIRST[grade][1]);
-      sEls.rate.textContent = label + " · 학기 " + manwon(baseSem) + " / 연 " + manwon(baseYear);
+      sEls.rate.textContent = label + " · 학기 " + manwon(baseSem);
     }
 
     if (tuition > 0 && !(isFull && sem === tuition)) {
