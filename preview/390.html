@@ -35,6 +35,8 @@
         frame.contentWindow.scrollTo(0, scroll);
       } catch (e) {}
     });
+    // 캐시된 HTML/CSS를 피하려고 매번 새 쿼리를 붙인다
+    frame.src = "../index.html?_=" + Date.now() + "#" + tab;
   </script>
 </body>
 </html>
