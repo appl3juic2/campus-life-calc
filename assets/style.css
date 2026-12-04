@@ -548,6 +548,9 @@ select:focus { outline: none; border-color: rgba(200, 255, 77, 0.5); }
   font-weight: 500;
   color: #dfe3e8;
   text-align: right;
+  max-width: 66%;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .breakdown .is-deduct dd { color: var(--accent); }
 
