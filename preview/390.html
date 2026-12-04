@@ -22,9 +22,19 @@
     <iframe id="pv" title="캠퍼스 계산기 모바일 미리보기" src="../index.html"></iframe>
   </div>
   <script>
+    // 화면 확인용(noindex). ?tab=calc-1|calc-2|calc-3&scroll=픽셀
     var p = new URLSearchParams(location.search);
     var tab = p.get("tab") || "calc-1";
-    document.getElementById("pv").src = "../index.html?preview=1#" + tab;
+    var scroll = parseInt(p.get("scroll") || "0", 10);
+    var frame = document.getElementById("pv");
+    frame.addEventListener("load", function () {
+      try {
+        var doc = frame.contentDocument;
+        var btn = doc.querySelector('[data-target="' + tab + '"]');
+        if (btn) btn.click();
+        frame.contentWindow.scrollTo(0, scroll);
+      } catch (e) {}
+    });
   </script>
 </body>
 </html>
