@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://appl3juic2.github.io/campus-life-calc/sitemap.xml

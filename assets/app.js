@@ -370,15 +370,16 @@
 
     rEls.loanFields.hidden = !loanOn;
 
-    var ratePct = rent > 0 ? Math.round(((month - rent) / rent) * 100) : 0;
+    var base = rent + maint + util + netEtc + interest;
+    var extraPct = rent > 0 ? Math.round(((base - rent) / rent) * 100) : 0;
     var note;
     if (rent <= 0) {
       note = "월세를 입력하면 실제 주거비가 계산됩니다.";
     } else {
-      note = "월세 " + won(rent) + "만 보면 " + won(rent) + "이지만, 실제로는 " + won(month) + "입니다. 월세 대비 " + (ratePct >= 0 ? "+" : "") + ratePct + "%.";
+      note = "월세 " + won(rent) + "만 보면 " + won(rent) + "이지만, 관리비·공과금까지 더하면 " + won(base) + "입니다. 월세 대비 " + (extraPct >= 0 ? "+" : "") + extraPct + "%.";
     }
     if (rEls.youth.checked) {
-      note += " 청년월세 지원은 2026년 신청이 5월 29일 마감됐고 다음 모집은 2027년입니다(월 최대 20만 원·최대 24개월).";
+      note += " 여기에 청년월세 " + won(youth) + "을 빼면 실제 부담은 " + won(month) + "입니다. 지원은 2026년 신청이 5월 29일 마감됐고 다음 모집은 2027년입니다(월 최대 20만 원·최대 24개월).";
     }
     rEls.note.textContent = note;
 
